@@ -1,1 +1,41 @@
+This project is a single-page e-commerce web app built with Node.js (Express) for the backend and HTML, CSS, JavaScript for the frontend. It demonstrates essential e-commerce functionality such as authentication, item management, and cart persistence.
 
+Backend (Node.js + SQLite + JWT):
+The backend uses Express with a SQLite database. Passwords are securely stored using bcryptjs, and authentication is handled via JWT tokens. The system provides APIs for user signup, login, and CRUD operations on items. The main routes are:
+
+POST /signup → register a user.
+
+POST /login → authenticate and return a JWT.
+
+GET /items → fetch items with optional filters (category, minPrice, maxPrice).
+
+POST /items, PUT /items/:id, DELETE /items/:id → manage items (only for authenticated users).
+
+Frontend (HTML, CSS, JavaScript):
+The frontend is a single HTML page with embedded JavaScript. Users can signup, login, view items, apply filters, add to cart, and manage cart items. After login, the app stores the JWT in localStorage for secure API calls. The cart is also stored in localStorage, ensuring items persist even after logout or page refresh.
+
+Key Features:
+
+User authentication with JWT.
+
+Item listing with category and price filters.
+
+Add to cart and remove from cart options.
+
+Cart persistence across sessions.
+
+Basic CRUD for items, secured with JWT.
+
+How to Run:
+
+Install dependencies:
+
+npm init -y  
+npm install express sqlite3 bcryptjs jsonwebtoken cors
+
+
+Start backend: node server.js
+
+Open index.html in browser.
+
+This project highlights how authentication, CRUD operations, and client-side cart management can be combined to build a minimal yet functional e-commerce platform.
